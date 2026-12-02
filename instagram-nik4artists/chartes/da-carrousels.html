@@ -1,0 +1,179 @@
+<title>Trois directions carrousel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Archivo:wght@400;800;900&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout : trois bandes, une par direction, chacune montre une couverture et une slide intérieure au format 4:5. Page volontairement sombre, comme un écran de montage. */
+:root{
+  --bg:#0C0C0D; --ink:#ECE9E2; --muted:#8C8982; --line:#2A2A2D; --red:#D94A3D; --amber:#E0A050; --paper:#EFEDE7;
+  --f-body:"Public Sans", system-ui, -apple-system, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --f-pass:"Archivo", "Arial Black", system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 56px;display:flex;flex-direction:column;gap:44px}
+h1{font-family:var(--f-pass);font-weight:900;font-size:clamp(2rem,8vw,2.8rem);line-height:1;margin:0;letter-spacing:-.01em}
+h2{font-family:var(--f-pass);font-weight:800;font-size:1.5rem;margin:0}
+p{margin:0}
+.eyebrow{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+.dir{display:flex;flex-direction:column;gap:14px}
+.dir-head{display:flex;flex-direction:column;gap:6px}
+.why{font-size:.92rem;color:var(--muted);max-width:60ch}
+.rec{color:var(--red);font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.slide{aspect-ratio:4/5;max-width:100%;position:relative;overflow:hidden;border-radius:4px}
+.cap{font-size:.75rem;color:var(--muted);margin-top:6px}
+
+/* Fake photos: stage lights over a dark crowd */
+.ph{position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 30% 22% at 30% 22%, rgba(255,240,220,.85), transparent 70%),
+    radial-gradient(ellipse 22% 30% at 72% 18%, rgba(255,200,160,.6), transparent 70%),
+    radial-gradient(ellipse 60% 25% at 50% 92%, rgba(0,0,0,.9), transparent 80%),
+    linear-gradient(180deg,#3b3530 0%,#1b1816 55%,#0b0a09 100%);}
+.ph.b{background:
+    radial-gradient(ellipse 18% 40% at 50% 30%, rgba(255,255,255,.75), transparent 70%),
+    radial-gradient(ellipse 70% 30% at 50% 100%, rgba(0,0,0,.95), transparent 70%),
+    linear-gradient(160deg,#4a4038 0%,#201c19 60%,#0a0908 100%);}
+.ph::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.silh{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:34%;height:46%;background:#050505;
+  border-radius:48% 48% 8% 8% / 30% 30% 4% 4%}
+.silh::before{content:"";position:absolute;left:50%;top:-26%;transform:translateX(-50%);width:44%;aspect-ratio:1;background:#050505;border-radius:50%}
+
+/* 1 · DOSSIER */
+.dossier{background:var(--paper);padding:5% 5% 16%}
+.dossier .frame{position:relative;width:100%;height:100%;filter:grayscale(1) contrast(1.15)}
+.dossier .top{position:absolute;left:5%;right:5%;top:1.6%;display:flex;justify-content:space-between;font:600 .62rem var(--f-mono);color:#111;letter-spacing:.06em}
+.dossier .meta{position:absolute;left:5%;right:5%;bottom:3.5%;display:flex;flex-direction:column;gap:3px;font:400 .6rem var(--f-mono);color:#111;letter-spacing:.04em;text-transform:uppercase}
+.dossier .meta b{font-weight:600;font-size:.82rem;letter-spacing:.02em}
+.stamp{position:absolute;right:8%;top:10%;border:2px solid var(--red);color:var(--red);font:600 .6rem var(--f-mono);padding:4px 7px;transform:rotate(-8deg);letter-spacing:.12em;background:rgba(239,237,231,.1)}
+.dossier.inner{padding-bottom:9%}
+.dossier.inner .meta{bottom:2%}
+
+/* 2 · PELLICULE */
+.film{background:#120d0a;padding:0 11%}
+.film::before,.film::after{content:"";position:absolute;top:0;bottom:0;width:11%;
+  background:repeating-linear-gradient(180deg, transparent 0 8px, #e9dfcf 8px 18px, transparent 18px 26px);
+  background-size:42% 26px;background-repeat:repeat-y;background-position:center}
+.film::before{left:0}.film::after{right:0}
+.film .frame{position:relative;width:100%;height:100%;filter:sepia(.55) saturate(1.4) hue-rotate(-12deg) contrast(1.05)}
+.edge{position:absolute;font:600 .58rem var(--f-mono);color:var(--amber);letter-spacing:.14em;writing-mode:vertical-rl}
+.edge.l{left:1.5%;top:6%}.edge.r{right:1.5%;bottom:6%;transform:rotate(180deg)}
+.film .title{position:absolute;left:14%;bottom:6%;font:600 .7rem var(--f-mono);color:#f3e7d3;letter-spacing:.1em;text-transform:uppercase;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.film .title b{display:block;font-size:1rem;letter-spacing:.04em}
+
+/* 3 · PASS */
+.pass{background:#1d1d20;display:grid;place-items:center}
+.card{width:72%;aspect-ratio:3/4.4;background:var(--paper);color:#111;border-radius:10px;position:relative;padding:14% 9% 9%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(0,0,0,.6);transform:rotate(-3deg)}
+.card::before{content:"";position:absolute;top:5%;left:50%;transform:translateX(-50%);width:22%;height:4%;border-radius:999px;background:#1d1d20}
+.lanyard{position:absolute;top:-40%;left:50%;width:10%;height:44%;transform:translateX(-50%);background:var(--red)}
+.card .role{font:900 1.55rem/0.95 var(--f-pass);letter-spacing:-.01em}
+.card .role span{display:block;background:var(--red);color:var(--paper);padding:3px 6px;margin-top:6px;font-size:.72rem;letter-spacing:.14em;width:max-content}
+.card .ev{font:800 .78rem var(--f-pass);text-transform:uppercase;line-height:1.2}
+.card .ev small{display:block;font:400 .62rem var(--f-mono);margin-top:3px;letter-spacing:.06em}
+.bars{height:16%;background:repeating-linear-gradient(90deg,#111 0 2px,transparent 2px 4px,#111 4px 5px,transparent 5px 8px,#111 8px 11px,transparent 11px 12px)}
+.pass.inner{display:block}
+.pass.inner .frame{position:absolute;inset:0}
+.mini{position:absolute;right:6%;top:5%;background:var(--paper);color:#111;border-radius:5px;padding:6px 8px;font:800 .62rem var(--f-pass);text-transform:uppercase;transform:rotate(4deg);box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.mini i{display:block;font:normal 400 .55rem var(--f-mono);letter-spacing:.06em;color:var(--red)}
+
+.next{border-top:1px solid var(--line);padding-top:18px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">@nik4artists · direction artistique des carrousels</span>
+    <h1>Trois directions. Une seule, pour toujours.</h1>
+    <p class="muted">Chaque piste a un élément signature qu’on reconnaît au premier coup d’œil. Tes photos changent, le cadre ne bouge jamais. Les images ci-dessous sont des maquettes : tes vraies photos prendront leur place.</p>
+  </header>
+
+  <section class="dir">
+    <div class="dir-head">
+      <span class="eyebrow rec">Piste 1 · ma recommandation</span>
+      <h2>Le Dossier</h2>
+      <p class="why">Chaque événement ou partenariat devient un dossier numéroté, comme une archive. Le numéro qui grimpe (Nº 012, Nº 013…) prouve que tu es actif, sans un mot. En Chine : « Dossier Nº 020 · Shenzhen ».</p>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="slide dossier">
+          <div class="top"><span>DOSSIER Nº 012</span><span>01/06</span></div>
+          <div class="frame"><div class="ph"></div><div class="silh"></div></div>
+          <span class="stamp">ACCÈS CRÉATEUR</span>
+          <div class="meta"><b>The Final Slam</b><span>Plenitude Arena · Paris</span><span>14.11.2026 · invité</span></div>
+        </div>
+        <p class="cap">Couverture</p>
+      </div>
+      <div>
+        <div class="slide dossier inner">
+          <div class="top"><span>Nº 012</span><span>03/06</span></div>
+          <div class="frame"><div class="ph b"></div></div>
+          <div class="meta"><span>21:14 · entrée sur le ring</span></div>
+        </div>
+        <p class="cap">Slide intérieure</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir">
+    <div class="dir-head">
+      <span class="eyebrow">Piste 2</span>
+      <h2>La Pellicule</h2>
+      <p class="why">Chaque slide est une image de film 35 mm : perforations, tons chauds, grain. Ça dit « cinéma » avant même qu’on regarde la photo. Chaque carrousel est une bobine.</p>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="slide film">
+          <span class="edge l">NIK 400 · 24A</span><span class="edge r">BOBINE 03</span>
+          <div class="frame"><div class="ph"></div><div class="silh"></div></div>
+          <div class="title"><b>Paris</b>Bobine 03 · nov. 2026</div>
+        </div>
+        <p class="cap">Couverture</p>
+      </div>
+      <div>
+        <div class="slide film">
+          <span class="edge l">NIK 400 · 25A</span><span class="edge r">BOBINE 03</span>
+          <div class="frame"><div class="ph b"></div></div>
+        </div>
+        <p class="cap">Slide intérieure</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dir">
+    <div class="dir-head">
+      <span class="eyebrow">Piste 3</span>
+      <h2>Le Pass</h2>
+      <p class="why">Chaque carrousel s’ouvre sur ton badge : CRÉATEUR, PARTENAIRE, INVITÉ. Ton statut est la couverture. Très direct pour montrer la réussite, moins subtil que les deux autres.</p>
+    </div>
+    <div class="pair">
+      <div>
+        <div class="slide pass">
+          <div class="card"><span class="lanyard"></span>
+            <div class="role">NIK<span>CRÉATEUR</span></div>
+            <div class="ev">The Final Slam<small>Plenitude Arena · 14.11.2026</small></div>
+            <div class="bars"></div>
+          </div>
+        </div>
+        <p class="cap">Couverture</p>
+      </div>
+      <div>
+        <div class="slide pass inner">
+          <div class="frame"><div class="ph b"></div></div>
+          <div class="mini">Créateur<i>Final Slam · 14.11</i></div>
+        </div>
+        <p class="cap">Slide intérieure</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="next">
+    <strong>Ensuite, depuis ton PC</strong>
+    <p class="muted">Une fois la piste choisie, je te fabrique un petit outil : tu mets tes photos dans un dossier, il sort les slides prêtes à publier, au bon format, avec le cadre, le numéro et le texte. Tu n’as plus qu’à les poster.</p>
+  </section>
+</div>

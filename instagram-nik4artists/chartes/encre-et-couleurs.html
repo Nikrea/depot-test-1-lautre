@@ -1,0 +1,149 @@
+<title>Encre et couleurs</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mansalva&family=Sedgwick+Ave+Display&family=Rock+Salt&family=Permanent+Marker&family=Nanum+Brush+Script&family=Knewave&family=Archivo:wght@500;900&family=Public+Sans:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout : une planche d'essai. En haut les écritures testées sur photo, en bas les couleurs testées sur noir et blanc et sur photo chaude. Fond crème, comme la charte. */
+:root{
+  --paper:#ECE8DE; --ink:#151515; --muted:#6E6A62; --line:#D3CEC2; --white:#FFFFFF; --cream:#EFE7D2; --blue:#2337FF;
+  --f-title:"Archivo", "Arial Black", system-ui, sans-serif;
+  --f-body:"Public Sans", system-ui, -apple-system, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 56px;display:flex;flex-direction:column;gap:36px}
+h1{font-family:var(--f-title);font-weight:900;font-size:clamp(2rem,8vw,2.8rem);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.02em}
+h2{font-family:var(--f-title);font-weight:900;font-size:1.15rem;margin:0;text-transform:uppercase;letter-spacing:.02em}
+p{margin:0}
+.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+section{display:flex;flex-direction:column;gap:12px}
+.toggle{display:flex;gap:8px;align-items:center;font-size:.86rem}
+.toggle button{font:600 .82rem var(--f-body);background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.toggle button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Photo placeholders */
+.ph{position:absolute;inset:0}
+.ph::after{content:"";position:absolute;inset:0;opacity:.28;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.bw{background:radial-gradient(ellipse 35% 30% at 30% 25%, #f2f2f2, transparent 70%),radial-gradient(ellipse 60% 25% at 50% 100%, #000, transparent 70%),linear-gradient(180deg,#5c5c5c,#1d1d1d 60%,#090909)}
+.warm{background:radial-gradient(ellipse 35% 25% at 35% 20%, #fff3dc, transparent 70%),radial-gradient(ellipse 25% 30% at 75% 15%, #ffb98a, transparent 70%),linear-gradient(180deg,#5a3b2a,#24160f 60%,#0d0806)}
+.light{background:radial-gradient(ellipse 50% 40% at 50% 40%, #fbf7ee, transparent 75%),linear-gradient(180deg,#dcd3c2,#b9ad97)}
+
+/* Fonts */
+.fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.fonts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ft{position:relative;aspect-ratio:4/5;max-width:100%;overflow:hidden;border-radius:3px}
+.ft .word{position:absolute;left:0;right:0;top:30%;text-align:center;color:var(--blue);line-height:1;transform:rotate(-7deg)}
+.ft .word small{display:block;font-size:.5em;margin-top:.2em;transform:rotate(3deg)}
+.ft-cap{display:flex;justify-content:space-between;gap:6px;font-size:.78rem;margin-top:5px}
+.ft-cap b{font-weight:700}
+.f1{font-family:"Mansalva", cursive;font-size:3.4rem}
+.f2{font-family:"Sedgwick Ave Display", cursive;font-size:3.6rem}
+.f3{font-family:"Rock Salt", cursive;font-size:2.4rem}
+.f4{font-family:"Permanent Marker", cursive;font-size:3rem}
+.f5{font-family:"Nanum Brush Script", cursive;font-size:4.2rem}
+.f6{font-family:"Knewave", cursive;font-size:3rem}
+body.bleed .word, body.bleed .sw-word{filter:url(#bleed)}
+
+/* Colors */
+.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.colors{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sw{display:flex;flex-direction:column;gap:5px;min-width:0}
+.sw-tiles{display:grid;grid-template-rows:1fr 1fr;gap:3px;aspect-ratio:4/5;max-width:100%}
+.sw-tile{position:relative;overflow:hidden;border-radius:2px}
+.sw-word{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hand, "Mansalva"), cursive;font-size:2.1rem;transform:rotate(-7deg);line-height:1}
+.chip{height:14px;border-radius:2px;border:1px solid rgba(0,0,0,.08)}
+.sw-name{font-size:.8rem;font-weight:700;line-height:1.2}
+.sw-hex{font:500 .72rem var(--f-mono);color:var(--muted)}
+.sw-note{font-size:.74rem;color:var(--muted);line-height:1.3}
+.group-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);grid-column:1/-1;margin-top:6px}
+footer{font-size:.76rem;color:var(--muted)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="bleed" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+    <feMorphology in="wobble" operator="dilate" radius="0.7" result="fat"/>
+    <feGaussianBlur in="fat" stdDeviation="2.2" result="halo"/>
+    <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope="0.55"/></feComponentTransfer>
+    <feMerge><feMergeNode in="haloSoft"/><feMergeNode in="fat"/></feMerge>
+  </filter>
+</svg>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">@nik4artists · essais d’encre</span>
+    <h1>Encre et couleurs</h1>
+    <p class="muted">6 écritures façon feutre ou surligneur, et 10 teintes à tester sur tes photos. L’effet « qui bave » est ajouté par-dessus : on pourra l’appliquer aussi sur ta vraie écriture.</p>
+    <div class="toggle" role="group" aria-label="Effet encre">
+      <span>Encre qui bave :</span>
+      <button type="button" id="on" aria-pressed="true">Oui</button>
+      <button type="button" id="off" aria-pressed="false">Non</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Les écritures</h2>
+    <div class="fonts">
+      <div><div class="ft"><div class="ph warm"></div><div class="word f1">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Mansalva</b><span class="muted">pinceau sec, nerveux</span></p></div>
+      <div><div class="ft"><div class="ph bw"></div><div class="word f2">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Sedgwick Ave</b><span class="muted">tag, rue</span></p></div>
+      <div><div class="ft"><div class="ph warm"></div><div class="word f3">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Rock Salt</b><span class="muted">gratté, trash</span></p></div>
+      <div><div class="ft"><div class="ph bw"></div><div class="word f4">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Permanent Marker</b><span class="muted">gros feutre</span></p></div>
+      <div><div class="ft"><div class="ph warm"></div><div class="word f5">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Nanum Brush</b><span class="muted">pinceau fin</span></p></div>
+      <div><div class="ft"><div class="ph bw"></div><div class="word f6">Nik<small>invité</small></div></div>
+        <p class="ft-cap"><b>Knewave</b><span class="muted">brosse épaisse</span></p></div>
+    </div>
+    <p class="small muted">Ma préférence : <b>Mansalva</b> pour le côté surligneur qui bave, ou <b>Sedgwick Ave</b> si tu veux plus street. Ta vraie écriture au feutre restera toujours plus unique qu’une police.</p>
+  </section>
+
+  <section>
+    <h2>Les 10 couleurs</h2>
+    <p class="small muted">Chaque teinte est testée sur une photo en noir et blanc (en haut) et sur une photo chaude au flash (en bas).</p>
+    <div class="colors" id="colors"></div>
+  </section>
+
+  <footer>Codes couleur en hexadécimal, prêts à copier dans Canva, Photoshop ou ton logiciel de montage.</footer>
+</div>
+
+<script>
+(function(){
+  var colors=[
+    {g:'Profondes'},
+    {n:'Bleu Majorelle',h:'#6050DC',t:'Le bleu-violet du jardin de Marrakech. Ton bleu actuel, en plus rare.'},
+    {n:'Vert viridien',h:'#40826D',t:'Pigment de peintre, entre émeraude et pétrole.'},
+    {n:'Sang-de-bœuf',h:'#7A1E24',t:'Rouge des céramiques chinoises. Riche, pas criard.'},
+    {n:'Pourpre de Tyr',h:'#7A1745',t:'La teinture des empereurs romains.'},
+    {n:'Sienne brûlée',h:'#A0442A',t:'Terre cuite, rouille, chaleur.'},
+    {n:'Bleu pétrole',h:'#0F5563',t:'Sombre et froid. Pour les photos claires.'},
+    {g:'Pastel'},
+    {n:'Céladon',h:'#ACE1AF',t:'Le vert des porcelaines chinoises. Ton lien discret avec la Chine.'},
+    {n:'Lilas cendré',h:'#BBA9DE',t:'Doux, un peu mélancolique.'},
+    {n:'Corail poudré',h:'#F2AE96',t:'Une peau au soleil couchant.'},
+    {n:'Jaune de Naples',h:'#F5D76E',t:'Le jaune des peintres anciens, pas un fluo.'}
+  ];
+  var box=document.getElementById('colors');
+  colors.forEach(function(c){
+    if(c.g){var l=document.createElement('div');l.className='group-label';l.textContent=c.g;box.appendChild(l);return;}
+    var d=document.createElement('div');d.className='sw';
+    d.innerHTML='<div class="sw-tiles"><div class="sw-tile"><div class="ph bw"></div><div class="sw-word" style="color:'+c.h+'">Nik</div></div><div class="sw-tile"><div class="ph warm"></div><div class="sw-word" style="color:'+c.h+'">Nik</div></div></div>'
+      +'<div class="chip" style="background:'+c.h+'"></div><span class="sw-name">'+c.n+'</span><span class="sw-hex">'+c.h+'</span><span class="sw-note">'+c.t+'</span>';
+    box.appendChild(d);
+  });
+  var on=document.getElementById('on'), off=document.getElementById('off');
+  function set(v){document.body.classList.toggle('bleed',v);on.setAttribute('aria-pressed',v?'true':'false');off.setAttribute('aria-pressed',v?'false':'true');}
+  on.addEventListener('click',function(){set(true);}); off.addEventListener('click',function(){set(false);});
+  set(true);
+})();
+</script>

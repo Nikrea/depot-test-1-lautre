@@ -1,0 +1,86 @@
+<title>Écritures pro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mr+Dafoe&family=Zeyada&family=Nothing+You+Could+Do&family=Nanum+Brush+Script&family=La+Belle+Aurore&family=Kristi&family=Archivo:wght@700;900&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout : une planche de comparaison, une carte par écriture, chacune montrée dans le style réel de la charte (couverture + signature). Fond crème, bleu électrique seul. */
+:root{
+  --paper:#ECE8DE; --ink:#151515; --muted:#6E6A62; --line:#D3CEC2; --white:#FFFFFF; --blue:#2337FF;
+  --f-title:"Archivo", "Arial Black", system-ui, sans-serif;
+  --f-body:"Public Sans", system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));}
+.wrap{max-width:780px;margin:0 auto;padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--f-title);font-weight:900;font-size:clamp(2rem,8vw,2.8rem);line-height:.95;margin:0;text-transform:uppercase;letter-spacing:-.02em}
+p{margin:0}
+.eyebrow{font-size:.68rem;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:.88rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{display:flex;flex-direction:column;gap:6px;min-width:0}
+.slide{aspect-ratio:4/5;max-width:100%;position:relative;overflow:hidden;container-type:inline-size;border-radius:2px}
+.ph{position:absolute;inset:0;background:radial-gradient(ellipse 60% 45% at 50% 35%, #fff6e6, transparent 75%),linear-gradient(180deg,#e9d6bd,#c79f78 70%,#8a6447)}
+.ph.b{background:radial-gradient(ellipse 55% 40% at 40% 30%, #f8f4ec, transparent 75%),linear-gradient(160deg,#cfd6da,#9aa6ae 60%,#6d7880)}
+.ph::after{content:"";position:absolute;inset:0;opacity:.22;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.subj{position:absolute;left:50%;bottom:0;width:52%;height:52%;transform:translateX(-50%)}
+.subj::before{content:"";position:absolute;left:50%;top:0;width:44%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#3a2a20}
+.subj::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;border-radius:46% 46% 0 0 / 60% 60% 0 0;background:#2b2019}
+.micro{position:absolute;left:5%;right:5%;top:4%;font:700 2.1cqw/1.25 var(--f-title);letter-spacing:.06em;text-transform:uppercase;color:var(--white)}
+.word{position:absolute;left:0;right:0;top:14%;text-align:center;color:var(--blue);line-height:.9;transform:rotate(-7deg);filter:url(#ink)}
+.sig{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:var(--blue);line-height:1;transform:rotate(-6deg);filter:url(#ink)}
+.name{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.name b{font-size:.92rem}
+.name span{font-size:.76rem;color:var(--muted)}
+.rec{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.f1{font-family:"Mr Dafoe", cursive}       .f1.word{font-size:34cqw} .f1.sig{font-size:20cqw}
+.f2{font-family:"Zeyada", cursive}         .f2.word{font-size:38cqw} .f2.sig{font-size:22cqw}
+.f3{font-family:"Nothing You Could Do", cursive} .f3.word{font-size:24cqw} .f3.sig{font-size:15cqw}
+.f4{font-family:"Nanum Brush Script", cursive}   .f4.word{font-size:40cqw} .f4.sig{font-size:24cqw}
+.f5{font-family:"La Belle Aurore", cursive}      .f5.word{font-size:28cqw} .f5.sig{font-size:17cqw}
+.f6{font-family:"Kristi", cursive}               .f6.word{font-size:40cqw} .f6.sig{font-size:24cqw}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-20%" y="-20%" width="140%" height="140%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.5" xChannelSelector="R" yChannelSelector="G" result="wobble"/>
+    <feMorphology in="wobble" operator="dilate" radius="0.4" result="fat"/>
+    <feGaussianBlur in="fat" stdDeviation="1.4" result="halo"/>
+    <feComponentTransfer in="halo" result="haloSoft"><feFuncA type="linear" slope="0.4"/></feComponentTransfer>
+    <feMerge><feMergeNode in="haloSoft"/><feMergeNode in="fat"/></feMerge>
+  </filter>
+</svg>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">@nik4artists · essais d’écriture</span>
+    <h1>Plus pro, plus art</h1>
+    <p class="muted">Des écritures de pinceau et de signature d’artiste, en minuscules : c’est surtout les majuscules épaisses qui faisaient enfantin. Chaque essai montre un mot de couverture et la signature.</p>
+  </header>
+
+  <div class="grid">
+    <div class="card"><div class="slide"><div class="ph"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f1">Paris</span><span class="sig f1">Nik</span></div>
+      <p class="name"><b>Mr Dafoe</b><span class="rec">recommandée</span></p><p class="small muted">Pinceau rapide et dense. Le plus proche de ta référence Amicii.</p></div>
+    <div class="card"><div class="slide"><div class="ph b"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f2">Paris</span><span class="sig f2">Nik</span></div>
+      <p class="name"><b>Zeyada</b></p><p class="small muted">Signature d’artiste, nerveuse et fine.</p></div>
+    <div class="card"><div class="slide"><div class="ph"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f3">Paris</span><span class="sig f3">Nik</span></div>
+      <p class="name"><b>Nothing You Could Do</b></p><p class="small muted">Écriture de carnet, rapide, élégante.</p></div>
+    <div class="card"><div class="slide"><div class="ph b"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f4">Paris</span><span class="sig f4">Nik</span></div>
+      <p class="name"><b>Nanum Brush</b></p><p class="small muted">Pinceau fin, calligraphie moderne.</p></div>
+    <div class="card"><div class="slide"><div class="ph"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f5">Paris</span><span class="sig f5">Nik</span></div>
+      <p class="name"><b>La Belle Aurore</b></p><p class="small muted">Plume, très galerie d’art.</p></div>
+    <div class="card"><div class="slide"><div class="ph b"></div><div class="subj"></div><p class="micro">Arrête de créer pour les autres · crée pour toi</p>
+        <span class="word f6">Paris</span><span class="sig f6">Nik</span></div>
+      <p class="name"><b>Kristi</b></p><p class="small muted">Craie expressive, gestuelle.</p></div>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE fcpxml>
+<fcpxml version="1.8">
+  <resources>
+    <format id="r1" name="Vertical 1080x1920 30p" frameDuration="1/30s" width="1080" height="1920"/>
+    <format id="r2" name="FFVideoFormatRateUndefined" width="1080" height="1920"/>
+    <asset id="vA" name="489002D5-6809-4980-A882-2B4CA6F793AC1.mov" start="0s" duration="331/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="44100" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/489002D5-6809-4980-A882-2B4CA6F793AC1.mov"/>
+    <asset id="vB" name="IMG_06791.mov" start="0s" duration="433/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="44100" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/IMG_06791.mov"/>
+    <asset id="vC" name="IMG_06801.mov" start="0s" duration="352/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="44100" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/IMG_06801.mov"/>
+    <asset id="vD" name="IMG_06901.mov" start="0s" duration="126/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="44100" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/IMG_06901.mov"/>
+    <asset id="vE" name="IMG_06921.mov" start="0s" duration="292/30s" hasVideo="1" hasAudio="1" format="r1" audioSources="1" audioChannels="2" audioRate="44100" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/IMG_06921.mov"/>
+    <asset id="i1" name="calque_1b_meller" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_1b_meller.png"/>
+    <asset id="i5" name="calque_5a_modele1" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_5a_modele1.png"/>
+    <asset id="i4" name="calque_4b_deco_info" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_4b_deco_info.png"/>
+    <asset id="i6" name="calque_6b_offre" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_6b_offre.png"/>
+    <asset id="i8" name="calque_8_deux_paires" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_8_deux_paires.png"/>
+    <asset id="i7" name="calque_7_sortie" start="0s" duration="0s" hasVideo="1" format="r2" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/calques/calque_7_sortie.png"/>
+    <asset id="fx" name="flash_flicker" start="0s" duration="8/30s" hasVideo="1" format="r1" src="file:///C:/Users/GAMER/Downloads/Parisnov/Meller/Reel_Meller_DaVinci/flash_flicker.mov"/>
+  </resources>
+  <library>
+    <event name="Meller Paris">
+      <project name="Reel Meller v5">
+        <sequence format="r1" duration="774/30s" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">
+          <spine>
+        <asset-clip ref="vA" name="01 Devanture" offset="0s" start="45/30s" duration="84/30s" format="r1" tcFormat="NDF">
+          <video ref="i1" lane="1" offset="49/30s" start="0s" duration="80/30s" name="calque_1b_meller"/>
+        </asset-clip>
+        <asset-clip ref="vA" name="02 On pousse la porte" offset="84/30s" start="153/30s" duration="66/30s" format="r1" tcFormat="NDF">
+        </asset-clip>
+        <asset-clip ref="vA" name="03-04 Flash + rayons" offset="150/30s" start="285/30s" duration="30/30s" format="r1" tcFormat="NDF">
+          <asset-clip ref="fx" lane="2" offset="285/30s" start="0s" duration="8/30s" name="flash_flicker"/>
+        </asset-clip>
+        <asset-clip ref="vB" name="05 Essai" offset="180/30s" start="255/30s" duration="105/30s" format="r1" tcFormat="NDF">
+        </asset-clip>
+        <asset-clip ref="vC" name="06 Modele 1" offset="285/30s" start="54/30s" duration="84/30s" format="r1" tcFormat="NDF">
+          <video ref="i5" lane="1" offset="58/30s" start="0s" duration="80/30s" name="calque_5a_modele1"/>
+        </asset-clip>
+        <asset-clip ref="vD" name="07 Deco" offset="369/30s" start="0s" duration="105/30s" format="r1" tcFormat="NDF">
+          <video ref="i4" lane="1" offset="4/30s" start="0s" duration="101/30s" name="calque_4b_deco_info"/>
+        </asset-clip>
+        <asset-clip ref="vC" name="08 Offre 49 euros" offset="474/30s" start="195/30s" duration="90/30s" format="r1" tcFormat="NDF">
+          <video ref="i6" lane="1" offset="199/30s" start="0s" duration="86/30s" name="calque_6b_offre"/>
+        </asset-clip>
+        <asset-clip ref="vE" name="09 La boite" offset="564/30s" start="90/30s" duration="120/30s" format="r1" tcFormat="NDF">
+          <video ref="i8" lane="1" offset="94/30s" start="0s" duration="116/30s" name="calque_8_deux_paires"/>
+        </asset-clip>
+        <gap name="10 Dehors (plan a ajouter)" offset="684/30s" start="0s" duration="90/30s">
+          <video ref="i7" lane="1" offset="4/30s" start="0s" duration="86/30s" name="calque_7_sortie"/>
+        </gap>
+          </spine>
+        </sequence>
+      </project>
+    </event>
+  </library>
+</fcpxml>

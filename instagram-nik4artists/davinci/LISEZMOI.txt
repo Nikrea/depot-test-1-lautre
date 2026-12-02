@@ -1,0 +1,49 @@
+REEL MELLER - DAVINCI RESOLVE
+
+=== OPTION 1 (recommandée) : le script construit tout dans Resolve ===
+
+1. Décompresse ce dossier dans C:\Users\GAMER\Downloads\Parisnov\Meller\
+2. Copie Construire_Reel_Meller.lua dans :
+   C:\Users\GAMER\AppData\Roaming\Blackmagic Design\DaVinci Resolve\Support\Fusion\Scripts\Edit\
+   (AppData est un dossier caché : colle ce chemin dans la barre d'adresse de l'explorateur)
+3. Ouvre DaVinci Resolve (n'importe quel projet), puis :
+   Espace de travail > Scripts > Edit > Construire_Reel_Meller
+4. Le script crée le projet « Reel Meller » (1080 x 1920, 30 i/s), importe tes vidéos
+   (il les retrouve même si leurs noms diffèrent un peu), et monte la timeline :
+   V1 les plans, V2 les titres, V3 le flash.
+   Espace de travail > Console affiche ce qu'il a fait ou ce qui manque.
+
+=== OPTION 2 : importer la timeline toute faite ===
+
+1. Décompresse ce dossier DANS :
+   C:\Users\GAMER\Downloads\Parisnov\Meller\
+   (tu dois obtenir C:\Users\GAMER\Downloads\Parisnov\Meller\Reel_Meller_DaVinci\)
+
+2. Dans DaVinci : nouveau projet.
+   Fichier > Paramètres du projet > Paramètres principaux :
+   - Résolution de la timeline : 1080 x 1920 (vertical)
+   - Fréquence d'images de la timeline : 30 i/s
+   - Image et mise à l'échelle > Résolution différente : "Mettre à l'échelle pour remplir"
+
+3. Fichier > Importer > Timeline... > choisis Reel_Meller.fcpxml
+   Coche "Importer automatiquement les clips source dans le pool de médias".
+
+4. Si des plans apparaissent en rouge (média hors ligne) :
+   les noms de tes fichiers sont peut-être différents (ex. IMG_0679.MOV au lieu de IMG_06791.mov).
+   Pool de médias > sélectionne les clips > clic droit > Relier les clips sélectionnés > dossier Meller.
+   Si ça ne suffit pas : clic droit sur le clip > Remplacer le clip sélectionné.
+
+5. Ce qui est déjà placé :
+   - V1 : les 9 plans coupés (passages les plus stables), et une case vide à la fin pour le plan "Dehors".
+   - V2 : les titres (calques PNG), posés 4 images après chaque coupe.
+   - V3 : le flash, sur la première image du plan des rayons.
+
+6. À faire à la main (2 minutes) :
+   - Un fondu de 2 images au début de chaque calque (titre qui "tombe").
+   - Un son de déclic d'appareil photo sur le flash.
+   - Remplacer les plans provisoires par tes vrais plans : devanture, rayons, dehors avec les boîtes.
+   - Étalonnage : léger contraste et saturation, même nœud copié partout.
+   - Export : H.264, 1080 x 1920, 30 i/s, sans musique (la musique s'ajoute dans Instagram).
+
+apercu_reference.mp4 = le montage attendu, pour comparer.
+couverture_meller_paris.jpg = la couverture à mettre dans Instagram.
